@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Odontológica | Sorrisos Saudáveis</title>
+    <meta name="description" content="Clínica odontológica completa oferecendo os melhores tratamentos para o seu sorriso. Agende sua avaliação.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Configuration with Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Cores extraídas da imagem
+                        odonto: {
+                            dark: '#4a494a',     // Cinza escuro (texto principal)
+                            primary: '#026060',  // Verde escuro (botões, destaques)
+                            secondary: '#00959b',// Verde água (gradientes, detalhes)
+                            gray: '#838180',     // Cinza médio (textos secundários, bordas)
+                            light: '#c1c0c0',    // Cinza claro (fundo de seções)
+                            bg: '#f8f9fa'        // Fundo quase branco
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-primary': 'linear-gradient(to right, #00959b, #026060)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c1c0c0;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #838180;
+        }
+        
+        /* Floating WhatsApp Button Animation */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .whatsapp-btn {
+            animation: pulse-ring 2s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans text-odonto-dark bg-white antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fa-solid fa-tooth text-3xl text-odonto-primary mr-2"></i>
+                    <span class="font-bold text-2xl tracking-tight text-odonto-primary">Sorriso<span class="text-odonto-secondary">Prime</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#sobre" class="text-odonto-dark hover:text-odonto-secondary font-medium transition-colors">Sobre Nós</a>
+                    <a href="#servicos" class="text-odonto-dark hover:text-odonto-secondary font-medium transition-colors">Tratamentos</a>
+                    <a href="#diferenciais" class="text-odonto-dark hover:text-odonto-secondary font-medium transition-colors">Por que Escolher</a>
+                    <a href="#depoimentos" class="text-odonto-dark hover:text-odonto-secondary font-medium transition-colors">Depoimentos</a>
+                    <a href="#localizacao" class="text-odonto-dark hover:text-odonto-secondary font-medium transition-colors">Localização</a>
+                    <a href="#contato" class="bg-gradient-primary text-white px-6 py-2.5 rounded-full font-medium hover:shadow-lg transition-all transform hover:-translate-y-0.5">Agendar Consulta</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-odonto-dark hover:text-odonto-primary focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-4 pt-2 pb-6 space-y-1 shadow-lg">
+                <a href="#sobre" class="block px-3 py-3 text-base font-medium text-odonto-dark hover:bg-gray-50 rounded-md">Sobre Nós</a>
+                <a href="#servicos" class="block px-3 py-3 text-base font-medium text-odonto-dark hover:bg-gray-50 rounded-md">Tratamentos</a>
+                <a href="#diferenciais" class="block px-3 py-3 text-base font-medium text-odonto-dark hover:bg-gray-50 rounded-md">Diferenciais</a>
+                <a href="#depoimentos" class="block px-3 py-3 text-base font-medium text-odonto-dark hover:bg-gray-50 rounded-md">Depoimentos</a>
+                <a href="#localizacao" class="block px-3 py-3 text-base font-medium text-odonto-dark hover:bg-gray-50 rounded-md">Localização</a>
+                <a href="#contato" class="block mt-4 text-center bg-odonto-primary text-white px-6 py-3 rounded-md font-medium">Agendar Consulta</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="pt-28 pb-16 md:pt-36 md:pb-24 bg-odonto-bg relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-odonto-secondary opacity-10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 rounded-full bg-odonto-primary opacity-10 blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                
+                <!-- Text Content -->
+                <div>
+                    <span class="inline-block py-1 px-3 rounded-full bg-odonto-secondary/10 text-odonto-secondary text-sm font-semibold tracking-wider mb-4 uppercase">
+                        Tecnologia e Cuidado
+                    </span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                        Recupere a <span class="text-odonto-primary">confiança</span> ao sorrir todos os dias.
+                    </h1>
+                    <p class="text-lg md:text-xl text-odonto-gray mb-8">
+                        Na Sorriso Prime, unimos a mais alta tecnologia odontológica a um atendimento humanizado e personalizado para você e sua família.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contato" class="bg-gradient-primary text-white text-center px-8 py-3.5 rounded-full font-semibold hover:shadow-xl transition-all transform hover:-translate-y-1">
+                            Marque sua Avaliação
+                        </a>
+                        <a href="#servicos" class="bg-white text-odonto-primary border-2 border-odonto-primary text-center px-8 py-3.5 rounded-full font-semibold hover:bg-odonto-primary hover:text-white transition-colors">
+                            Conhecer Tratamentos
+                        </a>
+                    </div>
+                    
+                    <div class="mt-8 flex items-center gap-4">
+                        <div class="flex -space-x-2">
+                            <img class="w-10 h-10 rounded-full border-2 border-white object-cover" src="https://placehold.co/100x100/026060/FFFFFF?text=P1" alt="Paciente">
+                            <img class="w-10 h-10 rounded-full border-2 border-white object-cover" src="https://placehold.co/100x100/00959b/FFFFFF?text=P2" alt="Paciente">
+                            <img class="w-10 h-10 rounded-full border-2 border-white object-cover" src="https://placehold.co/100x100/4a494a/FFFFFF?text=P3" alt="Paciente">
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-gray-100 flex items-center justify-center text-xs font-bold text-odonto-primary">
+                                +5k
+                            </div>
+                        </div>
+                        <p class="text-sm font-medium text-odonto-gray">Pacientes que já transformaram seus sorrisos conosco.</p>
+                    </div>
+                </div>
+
+                <!-- Image/Graphic -->
+                <div class="relative">
+                    <!-- Main Image Placeholder (Representing a happy patient or clinic) -->
+                    <div class="rounded-2xl overflow-hidden shadow-2xl relative z-10 border-4 border-white">
+                         <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Paciente sorrindo" class="w-full h-auto object-cover aspect-[4/3]">
+                    </div>
+                    
+                    <!-- Floating card 1 -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl z-20 flex items-center gap-4 hidden sm:flex border border-gray-100">
+                        <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                            <i class="fa-solid fa-star text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-odonto-gray font-medium">Avaliação</p>
+                            <p class="text-lg font-bold text-odonto-dark">5.0 <span class="text-sm font-normal text-odonto-gray">no Google</span></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Background accent -->
+                    <div class="absolute top-1/2 right-1/2 transform translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] rounded-full border-2 border-dashed border-odonto-light -z-0 animate-[spin_60s_linear_infinite]"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nós -->
+    <section id="sobre" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <!-- Image Grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Dentista trabalhando" class="rounded-xl w-full h-64 object-cover mt-8">
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Consultório moderno" class="rounded-xl w-full h-64 object-cover">
+                </div>
+                
+                <!-- Text -->
+                <div>
+                    <h2 class="text-odonto-primary font-bold text-sm tracking-widest uppercase mb-2">A Clínica</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold mb-6 text-odonto-dark">Especialistas comprometidos com a sua saúde e bem-estar.</h3>
+                    <p class="text-odonto-gray mb-6 leading-relaxed">
+                        Fundada há mais de 10 anos, a Sorriso Prime nasceu do desejo de oferecer uma odontologia de excelência, onde cada paciente é tratado com empatia e respeito. 
+                    </p>
+                    <p class="text-odonto-gray mb-8 leading-relaxed">
+                        Nossa equipe é formada por especialistas em diversas áreas, permitindo um tratamento multidisciplinar em um só lugar. Investimos constantemente em tecnologia e atualização profissional para garantir procedimentos precisos, confortáveis e com resultados estéticos impecáveis.
+                    </p>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center text-odonto-dark font-medium">
+                            <i class="fa-solid fa-check-circle text-odonto-secondary mr-3 text-xl"></i>
+                            Corpo clínico altamente especializado.
+                        </li>
+                        <li class="flex items-center text-odonto-dark font-medium">
+                            <i class="fa-solid fa-check-circle text-odonto-secondary mr-3 text-xl"></i>
+                            Equipamentos de última geração.
+                        </li>
+                        <li class="flex items-center text-odonto-dark font-medium">
+                            <i class="fa-solid fa-check-circle text-odonto-secondary mr-3 text-xl"></i>
+                            Ambiente acolhedor e seguro.
+                        </li>
+                    </ul>
+                    
+                    <a href="#equipe" class="font-semibold text-odonto-primary hover:text-odonto-secondary inline-flex items-center transition-colors">
+                        Conheça nossa equipe completa
+                        <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="py-20 bg-odonto-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-odonto-secondary font-bold text-sm tracking-widest uppercase mb-2">Tratamentos</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-odonto-dark mb-4">Soluções completas para o seu sorriso</h3>
+                <p class="text-odonto-gray">Oferecemos uma ampla gama de tratamentos odontológicos para atender todas as necessidades da sua família em um único lugar.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Servico 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-odonto-light/30 rounded-xl flex items-center justify-center mb-6 group-hover:bg-odonto-primary transition-colors duration-300">
+                        <i class="fa-solid fa-tooth text-2xl text-odonto-primary group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-odonto-dark">Implantodontia</h4>
+                    <p class="text-odonto-gray mb-4 text-sm leading-relaxed">
+                        Recupere a função mastigatória e a estética com implantes dentários seguros e duradouros, utilizando materiais de alta qualidade.
+                    </p>
+                    <a href="#" class="text-odonto-secondary font-medium text-sm hover:text-odonto-primary">Saber mais &rarr;</a>
+                </div>
+
+                <!-- Servico 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-odonto-light/30 rounded-xl flex items-center justify-center mb-6 group-hover:bg-odonto-primary transition-colors duration-300">
+                        <i class="fa-regular fa-face-smile-beam text-2xl text-odonto-primary group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-odonto-dark">Ortodontia</h4>
+                    <p class="text-odonto-gray mb-4 text-sm leading-relaxed">
+                        Alinhamento dentário com aparelhos convencionais, estéticos e alinhadores invisíveis (Invisalign) para todas as idades.
+                    </p>
+                    <a href="#" class="text-odonto-secondary font-medium text-sm hover:text-odonto-primary">Saber mais &rarr;</a>
+                </div>
+
+                <!-- Servico 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-odonto-light/30 rounded-xl flex items-center justify-center mb-6 group-hover:bg-odonto-primary transition-colors duration-300">
+                        <i class="fa-solid fa-wand-magic-sparkles text-2xl text-odonto-primary group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-odonto-dark">Estética Dental</h4>
+                    <p class="text-odonto-gray mb-4 text-sm leading-relaxed">
+                        Transforme seu sorriso com lentes de contato dental, facetas em resina, clareamento a laser e harmonização do sorriso.
+                    </p>
+                    <a href="#" class="text-odonto-secondary font-medium text-sm hover:text-odonto-primary">Saber mais &rarr;</a>
+                </div>
+
+                <!-- Servico 4 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-odonto-light/30 rounded-xl flex items-center justify-center mb-6 group-hover:bg-odonto-primary transition-colors duration-300">
+                        <i class="fa-solid fa-pump-medical text-2xl text-odonto-primary group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-odonto-dark">Endodontia</h4>
+                    <p class="text-odonto-gray mb-4 text-sm leading-relaxed">
+                        Tratamento de canal rápido, indolor e preciso, utilizando tecnologia mecanizada e microscopia para salvar o seu dente.
+                    </p>
+                    <a href="#" class="text-odonto-secondary font-medium text-sm hover:text-odonto-primary">Saber mais &rarr;</a>
+                </div>
+
+                <!-- Servico 5 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-odonto-light/30 rounded-xl flex items-center justify-center mb-6 group-hover:bg-odonto-primary transition-colors duration-300">
+                        <i class="fa-solid fa-child text-2xl text-odonto-primary group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-odonto-dark">Odontopediatria</h4>
+                    <p class="text-odonto-gray mb-4 text-sm leading-relaxed">
+                        Cuidado especializado para bebês e crianças, focando na prevenção e em tornar a ida ao dentista uma experiência positiva.
+                    </p>
+                    <a href="#" class="text-odonto-secondary font-medium text-sm hover:text-odonto-primary">Saber mais &rarr;</a>
+                </div>
+
+                <!-- Servico 6 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow duration-300 border border-gray-100 group">
+                    <div class="w-14 h-14 bg-odonto-light/30 rounded-xl flex items-center justify-center mb-6 group-hover:bg-odonto-primary transition-colors duration-300">
+                        <i class="fa-solid fa-stethoscope text-2xl text-odonto-primary group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 text-odonto-dark">Clínica Geral</h4>
+                    <p class="text-odonto-gray mb-4 text-sm leading-relaxed">
+                        Prevenção, limpezas (profilaxia), restaurações e check-ups periódicos para manter a saúde bucal sempre em dia.
+                    </p>
+                    <a href="#" class="text-odonto-secondary font-medium text-sm hover:text-odonto-primary">Saber mais &rarr;</a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#contato" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-odonto-primary hover:bg-odonto-dark transition-colors">
+                    Ver Todos os Tratamentos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section id="diferenciais" class="py-20 bg-odonto-primary relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#c1c0c0 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-white font-bold text-sm tracking-widest uppercase mb-2">Por que nos escolher</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-white mb-6">Diferenciais que fazem a diferença na sua saúde.</h3>
+                    <p class="text-odonto-bg/90 mb-8 leading-relaxed">
+                        Nosso compromisso vai além de tratar dentes; nós cuidamos de pessoas. Entendemos que cada paciente é único e merece um atendimento à altura de suas expectativas.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <!-- Diferencial 1 -->
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-odonto-secondary text-white">
+                                    <i class="fa-solid fa-microscope text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-white">Tecnologia Digital</h4>
+                                <p class="mt-1 text-sm text-odonto-bg/80">Escaneamento intraoral 3D e Raio-X digital para diagnósticos precisos e sem desconforto.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Diferencial 2 -->
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-odonto-secondary text-white">
+                                    <i class="fa-solid fa-clock text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-white">Atendimento Pontual</h4>
+                                <p class="mt-1 text-sm text-odonto-bg/80">Valorizamos o seu tempo. Nossa agenda é organizada para evitar longas esperas na recepção.</p>
+                            </div>
+                        </div>
+
+                        <!-- Diferencial 3 -->
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-odonto-secondary text-white">
+                                    <i class="fa-solid fa-heart-pulse text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-white">Odontologia sem Dor</h4>
+                                <p class="mt-1 text-sm text-odonto-bg/80">Utilizamos técnicas de anestesia computadorizada e sedação consciente para seu total conforto.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stat Cards -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 text-center">
+                        <div class="text-4xl font-bold text-odonto-secondary mb-2">+10</div>
+                        <div class="text-sm font-medium text-white uppercase tracking-wide">Anos de Experiência</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 text-center">
+                        <div class="text-4xl font-bold text-odonto-secondary mb-2">+8k</div>
+                        <div class="text-sm font-medium text-white uppercase tracking-wide">Pacientes Atendidos</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 text-center">
+                        <div class="text-4xl font-bold text-odonto-secondary mb-2">6</div>
+                        <div class="text-sm font-medium text-white uppercase tracking-wide">Especialistas</div>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 text-center">
+                        <div class="text-4xl font-bold text-odonto-secondary mb-2">99%</div>
+                        <div class="text-sm font-medium text-white uppercase tracking-wide">Satisfação</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section id="depoimentos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-odonto-primary font-bold text-sm tracking-widest uppercase mb-2">Depoimentos</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-odonto-dark mb-4">O que dizem nossos pacientes</h3>
+                <p class="text-odonto-gray">Histórias reais de quem confiou seu sorriso à nossa equipe.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-odonto-bg p-8 rounded-2xl shadow-sm relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-odonto-light/50 absolute top-6 left-6"></i>
+                    <div class="relative z-10">
+                        <div class="flex text-yellow-400 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-odonto-gray italic mb-6">"Eu tinha pavor de ir ao dentista, mas a equipe da Sorriso Prime me deixou super à vontade. O tratamento com Invisalign foi rápido e o resultado superou minhas expectativas."</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-odonto-secondary rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">M</div>
+                            <div>
+                                <h4 class="font-bold text-odonto-dark">Mariana S.</h4>
+                                <p class="text-xs text-odonto-gray">Tratamento Ortodôntico</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-odonto-bg p-8 rounded-2xl shadow-sm relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-odonto-light/50 absolute top-6 left-6"></i>
+                    <div class="relative z-10">
+                        <div class="flex text-yellow-400 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-odonto-gray italic mb-6">"Fiz meus implantes aqui e posso dizer que mudou minha vida. Voltei a comer o que gosto e a sorrir sem vergonha. Atendimento impecável desde a recepção até os doutores."</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-odonto-primary rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">R</div>
+                            <div>
+                                <h4 class="font-bold text-odonto-dark">Roberto C.</h4>
+                                <p class="text-xs text-odonto-gray">Implantodontia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-odonto-bg p-8 rounded-2xl shadow-sm relative">
+                    <i class="fa-solid fa-quote-left text-4xl text-odonto-light/50 absolute top-6 left-6"></i>
+                    <div class="relative z-10">
+                        <div class="flex text-yellow-400 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-odonto-gray italic mb-6">"Levei meu filho de 5 anos para sua primeira consulta e a odontopediatra foi um anjo. Explicou tudo de forma lúdica. Ele saiu feliz e já perguntou quando vai voltar!"</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-odonto-dark rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">A</div>
+                            <div>
+                                <h4 class="font-bold text-odonto-dark">Aline P.</h4>
+                                <p class="text-xs text-odonto-gray">Odontopediatria</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização & Contato -->
+    <section id="localizacao" class="py-20 bg-odonto-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl overflow-hidden shadow-xl flex flex-col lg:flex-row">
+                
+                <!-- Info Contato -->
+                <div class="lg:w-2/5 p-10 bg-odonto-primary text-white flex flex-col justify-center">
+                    <h3 class="text-3xl font-bold mb-6">Venha nos visitar</h3>
+                    <p class="text-odonto-bg/80 mb-10">Estamos localizados em um ponto de fácil acesso, com estacionamento próprio para sua conveniência.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-location-dot mt-1 text-xl text-odonto-secondary w-8"></i>
+                            <div>
+                                <h5 class="font-bold">Endereço</h5>
+                                <p class="text-odonto-bg/80 text-sm mt-1">Av. Brasil, 1234 - Sala 501<br>Centro, São Paulo - SP</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-phone mt-1 text-xl text-odonto-secondary w-8"></i>
+                            <div>
+                                <h5 class="font-bold">Telefone</h5>
+                                <p class="text-odonto-bg/80 text-sm mt-1">(11) 3456-7890</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <i class="fa-brands fa-whatsapp mt-1 text-xl text-odonto-secondary w-8"></i>
+                            <div>
+                                <h5 class="font-bold">WhatsApp</h5>
+                                <p class="text-odonto-bg/80 text-sm mt-1">(11) 98765-4321</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <i class="fa-regular fa-clock mt-1 text-xl text-odonto-secondary w-8"></i>
+                            <div>
+                                <h5 class="font-bold">Horário de Funcionamento</h5>
+                                <p class="text-odonto-bg/80 text-sm mt-1">Seg a Sex: 08:00 às 19:00<br>Sábado: 08:00 às 13:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mapa Placeholder -->
+                <div class="lg:w-3/5 min-h-[400px] relative bg-gray-200">
+                    <!-- Aqui iria um iframe do Google Maps real. Usando um placeholder visual -->
+                    <div class="absolute inset-0 flex items-center justify-center flex-col">
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Mapa" class="absolute inset-0 w-full h-full object-cover opacity-60">
+                        <div class="absolute inset-0 bg-odonto-dark/20"></div>
+                        
+                        <div class="relative z-10 bg-white p-4 rounded-xl shadow-lg text-center cursor-pointer hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-map-location-dot text-4xl text-odonto-primary mb-2"></i>
+                            <p class="font-bold text-odonto-dark">Ver no Google Maps</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-odonto-dark text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-tooth text-2xl text-odonto-secondary mr-2"></i>
+                        <span class="font-bold text-xl tracking-tight text-white">Sorriso<span class="text-odonto-secondary">Prime</span></span>
+                    </div>
+                    <p class="text-sm text-odonto-light mb-6">Transformando sorrisos e resgatando a autoestima com tecnologia e cuidado humano.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-odonto-secondary transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-odonto-secondary transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-odonto-secondary transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Links Úteis -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4 border-b border-white/20 pb-2 inline-block">Links Úteis</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-odonto-light hover:text-white text-sm transition-colors">Início</a></li>
+                        <li><a href="#sobre" class="text-odonto-light hover:text-white text-sm transition-colors">Sobre a Clínica</a></li>
+                        <li><a href="#servicos" class="text-odonto-light hover:text-white text-sm transition-colors">Nossos Tratamentos</a></li>
+                        <li><a href="#depoimentos" class="text-odonto-light hover:text-white text-sm transition-colors">Depoimentos</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Tratamentos -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4 border-b border-white/20 pb-2 inline-block">Tratamentos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-odonto-light hover:text-white text-sm transition-colors">Implantes Dentários</a></li>
+                        <li><a href="#" class="text-odonto-light hover:text-white text-sm transition-colors">Ortodontia / Invisalign</a></li>
+                        <li><a href="#" class="text-odonto-light hover:text-white text-sm transition-colors">Lentes de Contato</a></li>
+                        <li><a href="#" class="text-odonto-light hover:text-white text-sm transition-colors">Clareamento</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Legal -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4 border-b border-white/20 pb-2 inline-block">Responsável Técnico</h4>
+                    <p class="text-odonto-light text-sm mb-1">Dr. Exemplo da Silva</p>
+                    <p class="text-odonto-light text-sm mb-4">CRO-SP: 123456</p>
+                    <a href="#" class="text-odonto-secondary text-sm hover:underline">Política de Privacidade</a>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 text-center">
+                <p class="text-odonto-light text-sm">&copy; 2024 Clínica Odontológica Sorriso Prime. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante WhatsApp -->
+    <a href="https://wa.me/5511987654321?text=Olá,%20gostaria%20de%20agendar%20uma%20avaliação." target="_blank" class="fixed bottom-6 right-6 z-50 whatsapp-btn bg-[#25D366] hover:bg-[#128C7E] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-colors" aria-label="Fale conosco no WhatsApp">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('py-2');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.add('py-2');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
